@@ -3,6 +3,9 @@ package com.example.demo.entities;
 import java.math.BigDecimal;
 import java.util.UUID;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -27,9 +30,10 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "resource ID",nullable = false,  length = 500)
-    private UUID resource;
-
+    @Column(name = "resource_id", nullable = false, unique = true, length = 36)
+    @JdbcTypeCode(SqlTypes.VARCHAR)//que es lo mismo a nivel de java tanto como en la base de datos
+    private UUID resourceId;
+    
     @Column(name = "description", length = 500)
     private String description;
 

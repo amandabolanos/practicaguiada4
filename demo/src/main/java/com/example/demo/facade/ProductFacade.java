@@ -6,8 +6,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.example.demo.dtos.ProductDto;
+import com.example.demo.dtos.ProductRequestDto;
 import com.example.demo.mappers.ProductMapper;
 import com.example.demo.services.IProductServices;
+
+import jakarta.transaction.Transactional;
 
 @Component
 public class ProductFacade implements IProductFacade {
@@ -20,6 +23,14 @@ public class ProductFacade implements IProductFacade {
     @Override
     public List<ProductDto> getAll() {
        return productMapper.toProductDtoList(productService.getAll());
+    }
+
+    @Override
+    @Transactional
+    public ProductDto addProduct(ProductRequestDto productDto) {
+        var entity = productService.addProduct(productDto);
+        return productMapper.toProductDto(entity);
+
     }
     
 }

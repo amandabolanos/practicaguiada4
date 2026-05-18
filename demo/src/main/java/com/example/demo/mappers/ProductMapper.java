@@ -18,7 +18,7 @@ public class ProductMapper {
         }
 
        return new ProductDto(
-            product.getResource(),
+            product.getResourceId(),
             product.getName(),         
             product.getDescription(),  
             product.getPrice()        
